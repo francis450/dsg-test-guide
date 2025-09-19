@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSG System User Stories</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-before: always; }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 1in;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #2c5aa0;
+            padding-bottom: 1rem;
+        }
+        
+        h1 {
+            color: #2c5aa0;
+            font-size: 2.5em;
+            margin: 0;
+            font-weight: bold;
+        }
+        
+        h2 {
+            color: #2c5aa0;
+            font-size: 1.8em;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid #2c5aa0;
+            padding-left: 1rem;
+        }
+        
+        h3 {
+            color: #1a365d;
+            font-size: 1.3em;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        h4 {
+            color: #2d3748;
+            font-size: 1.1em;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .scenario-list {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #4299e1;
+        }
+        
+        .scenario-list ol {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+        
+        .scenario-list li {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .user-story {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .story-header {
+            background: #edf2f7;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            padding: 1rem 1.5rem;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 2px solid #cbd5e0;
+        }
+        
+        .story-title {
+            color: #2d3748;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .story-description {
+            background: #f0fff4;
+            border-left: 4px solid #38a169;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .acceptance-criteria {
+            margin-top: 1rem;
+        }
+        
+        .acceptance-criteria ul, .acceptance-criteria ol {
+            padding-left: 1.5rem;
+        }
+        
+        .acceptance-criteria li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sub-criteria {
+            margin-left: 1rem;
+            font-size: 0.95em;
+        }
+        
+        .test-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: #f8f9fa;
+        }
+        
+        .test-table th,
+        .test-table td {
+            border: 1px solid #dee2e6;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .test-table th {
+            background: #e9ecef;
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .divider {
+            border-top: 2px solid #e2e8f0;
+            margin: 2rem 0;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #1a365d;
+        }
+        
+        .clear-button {
+            position: fixed;
+            top: 20px;
+            right: 200px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .clear-button:hover {
+            background: #c82333;
+        }
+        
+        .criteria-item {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+        
+        .criteria-item:hover {
+            background: #f8f9fa;
+            border-color: #cbd5e0;
+        }
+        
+        .criteria-item.completed {
+            background: #f0fff4;
+            border-color: #38a169;
+        }
+        
+        .criteria-checkbox {
+            margin-right: 0.75rem;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        
+        .criteria-text {
+            display: inline;
+            cursor: pointer;
+        }
+        
+        .criteria-item.completed .criteria-text {
+            color: #2f855a;
+        }
+        
+        .sub-criteria {
+            margin-left: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .sub-criteria-item {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            border: 1px solid #f1f5f9;
+            border-radius: 4px;
+            background: #fafafa;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+        
+        .sub-criteria-item:hover {
+            background: #f1f5f9;
+        }
+        
+        .sub-criteria-item.completed {
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+        }
+        
+        .sub-criteria-item.completed .criteria-text {
+            color: #166534;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #38a169, #48bb78);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .story-progress {
+            text-align: right;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+        
+        .overall-progress {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border: 2px solid #4299e1;
+        }
+        
+        .test-row {
+            background: #f8f9fa;
+        }
+        
+        .test-row.pass {
+            background: #d4edda;
+        }
+        
+        .test-row.fail {
+            background: #f8d7da;
+        }
+        
+        .test-status-select {
+            padding: 0.25rem 0.5rem;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            background: white;
+        }
+        
+        .test-input {
+            width: 100%;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        @media print {
+            .print-button, .clear-button { display: none; }
+            .criteria-checkbox { display: none; }
+            .criteria-item { border: none; background: white !important; }
+            .criteria-item.completed { background: white !important; }
+            .progress-bar { display: none; }
+            .story-progress { display: none; }
+            .overall-progress { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">Print/Save as PDF</button>
+    <button class="clear-button" onclick="clearAllProgress()">Clear All Progress</button>
+    
+    <div class="header">
+        <h1>DSG System User Stories</h1>
+    </div>
+
+    <div class="overall-progress">
+        <h3>Overall Testing Progress</h3>
+        <div class="story-progress" id="overallProgress">0% Complete</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <h2>Identified Scenarios</h2>
+    <div class="scenario-list">
+        <ol>
+            <li>Case Creation & Job Management</li>
+            <li>Shipment Processing (Aryaka ANAPs)</li>
+            <li>Shipment Processing (Aryaka Retrievals)</li>
+            <li>Shipment Processing (Others - Zscaler, USI, Individual)</li>
+            <li>Customer/End-Customer Tracking</li>
+            <li>Retrieval & Accessory Management</li>
+            <li>Refurbishment Processing</li>
+            <li>Inventory Status Updates to ARY</li>
+            <li>Shipment Document Generation</li>
+            <li>Batch Processing & Shipment Splitting/Merging</li>
+            <li>Billing & Invoicing Management</li>
+            <li>Management Reporting & Analytics</li>
+            <li>System Administration</li>
+        </ol>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>User Stories</h2>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">1. Case Creation & Job Management</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As an ARY user,</strong><br>
+            I want to create a new case for shipments or retrievals through system endpoints with a shipping address,<br>
+            <strong>So that</strong> the system can validate the address, apply shipping or retrieval rules, assign the appropriate Dragonsino office based on country/continent, and manage multiple shipments or retrievals under a single case.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story1Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story1ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="1" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s1c1" onchange="updateProgress()">
+                <label for="s1c1" class="criteria-text"><strong>Case Creation via API Endpoints</strong></label>
+                <div class="sub-criteria">
+                    <div class="sub-criteria-item" data-story="1" data-criteria="1" data-sub="1">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c1s1" onchange="updateProgress()">
+                        <label for="s1c1s1" class="criteria-text">The system allows case creation for shipments.</label>
+                    </div>
+                    <div class="sub-criteria-item" data-story="1" data-criteria="1" data-sub="2">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c1s2" onchange="updateProgress()">
+                        <label for="s1c1s2" class="criteria-text">Each case requires a unique case_no to avoid duplication.</label>
+                    </div>
+                    <div class="sub-criteria-item" data-story="1" data-criteria="1" data-sub="3">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c1s3" onchange="updateProgress()">
+                        <label for="s1c1s3" class="criteria-text">The system generates a unique inhouse_no for each case by incrementing the maximum existing inhouse_no from the DB.</label>
+                    </div>
+                    <div class="sub-criteria-item" data-story="1" data-criteria="1" data-sub="4">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c1s4" onchange="updateProgress()">
+                        <label for="s1c1s4" class="criteria-text">A unique tracking_no is generated based on the inhouse_no, origin/destination country code, and request date.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="criteria-item" data-story="1" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s1c2" onchange="updateProgress()">
+                <label for="s1c2" class="criteria-text"><strong>Address Validation and Parsing Functionality</strong></label>
+                <div class="sub-criteria">
+                    <div class="sub-criteria-item" data-story="1" data-criteria="2" data-sub="1">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c2s1" onchange="updateProgress()">
+                        <label for="s1c2s1" class="criteria-text">For shipments, the system validates recipient details, including recip_company, recip_contact_name, recip_phone, email, etc.</label>
+                    </div>
+                    <div class="sub-criteria-item" data-story="1" data-criteria="2" data-sub="2">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c2s2" onchange="updateProgress()">
+                        <label for="s1c2s2" class="criteria-text">For retrievals, the system validates rtr_company, rtr_contact_name, rtr_phone, email, rtr_country, etc.</label>
+                    </div>
+                    <div class="sub-criteria-item" data-story="1" data-criteria="2" data-sub="3">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c2s3" onchange="updateProgress()">
+                        <label for="s1c2s3" class="criteria-text">The system sanitizes input data using htmlspecialchars(strip_tags()) to prevent injection attacks.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="criteria-item" data-story="1" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s1c3" onchange="updateProgress()">
+                <label for="s1c3" class="criteria-text"><strong>Automatic Office Assignment Based on Shipping/Retrieval Destination Rules</strong></label>
+                <div class="sub-criteria">
+                    <div class="sub-criteria-item" data-story="1" data-criteria="3" data-sub="1">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c3s1" onchange="updateProgress()">
+                        <label for="s1c3s1" class="criteria-text">For shipments: The system determines the origin inventory location based on destination country/continent.</label>
+                    </div>
+                    <div class="sub-criteria-item" data-story="1" data-criteria="3" data-sub="2">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c3s2" onchange="updateProgress()">
+                        <label for="s1c3s2" class="criteria-text">For retrievals: The system assigns a retrieve_to_country based on the rtr_country.</label>
+                    </div>
+                    <div class="sub-criteria-item" data-story="1" data-criteria="3" data-sub="3">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c3s3" onchange="updateProgress()">
+                        <label for="s1c3s3" class="criteria-text">Serial numbers are assigned using FIFO from corresponding inventory locations.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="criteria-item" data-story="1" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s1c4" onchange="updateProgress()">
+                <label for="s1c4" class="criteria-text"><strong>Case Gets Unique Identifier and Initial Status</strong></label>
+                <div class="sub-criteria">
+                    <div class="sub-criteria-item" data-story="1" data-criteria="4" data-sub="1">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c4s1" onchange="updateProgress()">
+                        <label for="s1c4s1" class="criteria-text">Each case is assigned a unique inhouse_no and tracking_no upon creation.</label>
+                    </div>
+                    <div class="sub-criteria-item" data-story="1" data-criteria="4" data-sub="2">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c4s2" onchange="updateProgress()">
+                        <label for="s1c4s2" class="criteria-text">The initial status is set as pending with tracking capabilities.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="criteria-item" data-story="1" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s1c5" onchange="updateProgress()">
+                <label for="s1c5" class="criteria-text"><strong>Case Can Contain Multiple Shipments Under One Job</strong></label>
+                <div class="sub-criteria">
+                    <div class="sub-criteria-item" data-story="1" data-criteria="5" data-sub="1">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c5s1" onchange="updateProgress()">
+                        <label for="s1c5s1" class="criteria-text">The system supports multiple items in a single case through the item_quantity field.</label>
+                    </div>
+                    <div class="sub-criteria-item" data-story="1" data-criteria="5" data-sub="2">
+                        <input type="checkbox" class="criteria-checkbox" id="s1c5s2" onchange="updateProgress()">
+                        <label for="s1c5s2" class="criteria-text">Multiple serial numbers can be assigned and stored as space-separated strings.</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th>Tester</th>
+                    <th>Date</th>
+                    <th>Steps Taken</th>
+                    <th>Expected Result</th>
+                    <th>Actual Result</th>
+                    <th>Status</th>
+                    <th>Comments</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="test-row" data-story="1" data-test="1">
+                    <td><input type="text" class="test-input" id="s1t1_tester" placeholder="Tester name" onchange="saveTestData()"></td>
+                    <td><input type="date" class="test-input" id="s1t1_date" onchange="saveTestData()"></td>
+                    <td><textarea class="test-input" id="s1t1_steps" placeholder="Steps taken..." onchange="saveTestData()"></textarea></td>
+                    <td><textarea class="test-input" id="s1t1_expected" placeholder="Expected result..." onchange="saveTestData()"></textarea></td>
+                    <td><textarea class="test-input" id="s1t1_actual" placeholder="Actual result..." onchange="saveTestData()"></textarea></td>
+                    <td>
+                        <select class="test-status-select" id="s1t1_status" onchange="saveTestData(); updateTestRowStatus(this)">
+                            <option value="">Not Tested</option>
+                            <option value="pass">Pass</option>
+                            <option value="fail">Fail</option>
+                        </select>
+                    </td>
+                    <td><textarea class="test-input" id="s1t1_comments" placeholder="Comments..." onchange="saveTestData()"></textarea></td>
+                </tr>
+                <tr class="test-row" data-story="1" data-test="2">
+                    <td><input type="text" class="test-input" id="s1t2_tester" placeholder="Tester name" onchange="saveTestData()"></td>
+                    <td><input type="date" class="test-input" id="s1t2_date" onchange="saveTestData()"></td>
+                    <td><textarea class="test-input" id="s1t2_steps" placeholder="Steps taken..." onchange="saveTestData()"></textarea></td>
+                    <td><textarea class="test-input" id="s1t2_expected" placeholder="Expected result..." onchange="saveTestData()"></textarea></td>
+                    <td><textarea class="test-input" id="s1t2_actual" placeholder="Actual result..." onchange="saveTestData()"></textarea></td>
+                    <td>
+                        <select class="test-status-select" id="s1t2_status" onchange="saveTestData(); updateTestRowStatus(this)">
+                            <option value="">Not Tested</option>
+                            <option value="pass">Pass</option>
+                            <option value="fail">Fail</option>
+                        </select>
+                    </td>
+                    <td><textarea class="test-input" id="s1t2_comments" placeholder="Comments..." onchange="saveTestData()"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">2. Job Management by Logistics Head</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a Logistics Head,</strong><br>
+            I want to create and edit jobs for cases,<br>
+            <strong>So that</strong> I can manage complex logistics operations and make adjustments as requirements change.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story2Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story2ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="2" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s2c1" onchange="updateProgress()">
+                <label for="s2c1" class="criteria-text">Ability to create new jobs manually</label>
+            </div>
+            
+            <div class="criteria-item" data-story="2" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s2c2" onchange="updateProgress()">
+                <label for="s2c2" class="criteria-text">Edit existing job details and requirements</label>
+            </div>
+            
+            <div class="criteria-item" data-story="2" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s2c3" onchange="updateProgress()">
+                <label for="s2c3" class="criteria-text">Assign jobs to DSG OFFICE</label>
+            </div>
+            
+            <div class="criteria-item" data-story="2" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s2c4" onchange="updateProgress()">
+                <label for="s2c4" class="criteria-text">Override automatic office assignments when needed</label>
+            </div>
+            
+            <div class="criteria-item" data-story="2" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s2c5" onchange="updateProgress()">
+                <label for="s2c5" class="criteria-text">Add/remove shipments from existing jobs</label>
+            </div>
+            
+            <div class="criteria-item" data-story="2" data-criteria="6">
+                <input type="checkbox" class="criteria-checkbox" id="s2c6" onchange="updateProgress()">
+                <label for="s2c6" class="criteria-text">Modify job priorities and deadlines</label>
+            </div>
+        </div>
+
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th>Tester</th>
+                    <th>Date</th>
+                    <th>Steps Taken</th>
+                    <th>Expected Result</th>
+                    <th>Actual Result</th>
+                    <th>Status</th>
+                    <th>Comments</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="test-row" data-story="2" data-test="1">
+                    <td><input type="text" class="test-input" id="s2t1_tester" placeholder="Tester name" onchange="saveTestData()"></td>
+                    <td><input type="date" class="test-input" id="s2t1_date" onchange="saveTestData()"></td>
+                    <td><textarea class="test-input" id="s2t1_steps" placeholder="Steps taken..." onchange="saveTestData()"></textarea></td>
+                    <td><textarea class="test-input" id="s2t1_expected" placeholder="Expected result..." onchange="saveTestData()"></textarea></td>
+                    <td><textarea class="test-input" id="s2t1_actual" placeholder="Actual result..." onchange="saveTestData()"></textarea></td>
+                    <td>
+                        <select class="test-status-select" id="s2t1_status" onchange="saveTestData(); updateTestRowStatus(this)">
+                            <option value="">Not Tested</option>
+                            <option value="pass">Pass</option>
+                            <option value="fail">Fail</option>
+                        </select>
+                    </td>
+                    <td><textarea class="test-input" id="s2t1_comments" placeholder="Comments..." onchange="saveTestData()"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">3. Shipment Processing (Aryaka ANAPs)</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a Logistics user,</strong><br>
+            I want to process Aryaka ANAP shipments with priority and prestaging options,<br>
+            <strong>So that</strong> I can fulfill orders according to specific requirements and provide accurate delivery estimates.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story3Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story3ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="3" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s3c1" onchange="updateProgress()">
+                <label for="s3c1" class="criteria-text">Ability to mark shipment as priority or standard</label>
+            </div>
+            
+            <div class="criteria-item" data-story="3" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s3c2" onchange="updateProgress()">
+                <label for="s3c2" class="criteria-text">Option to flag if ANAP requires prestaging</label>
+            </div>
+            
+            <div class="criteria-item" data-story="3" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s3c3" onchange="updateProgress()">
+                <label for="s3c3" class="criteria-text">Option to indicate if tech support is required</label>
+            </div>
+            
+            <div class="criteria-item" data-story="3" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s3c4" onchange="updateProgress()">
+                <label for="s3c4" class="criteria-text">Shipment tracking number generation</label>
+            </div>
+            
+            <div class="criteria-item" data-story="3" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s3c5" onchange="updateProgress()">
+                <label for="s3c5" class="criteria-text">Status updates capability</label>
+            </div>
+            
+            <div class="criteria-item" data-story="3" data-criteria="6">
+                <input type="checkbox" class="criteria-checkbox" id="s3c6" onchange="updateProgress()">
+                <label for="s3c6" class="criteria-text">Integration with inventory system for ANAP availability</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">4. Shipment Processing (Aryaka Retrievals)</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a Logistics user,</strong><br>
+            I want to process ANAP retrievals to our office with refurbishment requirements,<br>
+            <strong>So that</strong> I can manage the return process and prepare devices for inventory or disposal.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story4Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story4ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="4" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s4c1" onchange="updateProgress()">
+                <label for="s4c1" class="criteria-text">Ability to create retrieval shipment requests</label>
+            </div>
+            
+            <div class="criteria-item" data-story="4" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s4c2" onchange="updateProgress()">
+                <label for="s4c2" class="criteria-text">Options to mark requirements: refurbishment, painting, retiring, faulty(api)</label>
+            </div>
+            
+            <div class="criteria-item" data-story="4" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s4c3" onchange="updateProgress()">
+                <label for="s4c3" class="criteria-text">Tracking for inbound shipments to office</label>
+            </div>
+            
+            <div class="criteria-item" data-story="4" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s4c4" onchange="updateProgress()">
+                <label for="s4c4" class="criteria-text">Status notifications to relevant stakeholders</label>
+            </div>
+            
+            <div class="criteria-item" data-story="4" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s4c5" onchange="updateProgress()">
+                <label for="s4c5" class="criteria-text">Link to original deployment case if applicable</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">5. Shipment Processing (Others)</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a Logistics user,</strong><br>
+            I want to process shipments for other companies (Zscaler, USI Networks) and individuals,<br>
+            <strong>So that</strong> I can handle diverse client requirements using the same system workflow.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story5Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story5ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="5" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s5c1" onchange="updateProgress()">
+                <label for="s5c1" class="criteria-text">Flexible shipment type selection (company-specific or individual)</label>
+            </div>
+            
+            <div class="criteria-item" data-story="5" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s5c2" onchange="updateProgress()">
+                <label for="s5c2" class="criteria-text">Custom requirements fields for different vendors</label>
+            </div>
+            
+            <div class="criteria-item" data-story="5" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s5c3" onchange="updateProgress()">
+                <label for="s5c3" class="criteria-text">Same priority and tracking capabilities as Aryaka shipments</label>
+            </div>
+            
+            <div class="criteria-item" data-story="5" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s5c4" onchange="updateProgress()">
+                <label for="s5c4" class="criteria-text">Separate billing categories for different client types</label>
+            </div>
+            
+            <div class="criteria-item" data-story="5" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s5c5" onchange="updateProgress()">
+                <label for="s5c5" class="criteria-text">Ability to add custom shipping instructions</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">6. Customer/End-User Tracking</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a Customer or End-Customer,</strong><br>
+            I want to track my shipment status in real-time,<br>
+            <strong>So that</strong> I can plan for delivery and know when to expect my equipment.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story6Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story6ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="6" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s6c1" onchange="updateProgress()">
+                <label for="s6c1" class="criteria-text">Public tracking page accessible via tracking number</label>
+            </div>
+            
+            <div class="criteria-item" data-story="6" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s6c2" onchange="updateProgress()">
+                <label for="s6c2" class="criteria-text">Real-time status updates (shipped, in-transit, delivered, etc.)</label>
+            </div>
+            
+            <div class="criteria-item" data-story="6" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s6c3" onchange="updateProgress()">
+                <label for="s6c3" class="criteria-text">Estimated delivery dates</label>
+            </div>
+            
+            <div class="criteria-item" data-story="6" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s6c4" onchange="updateProgress()">
+                <label for="s6c4" class="criteria-text">Contact information for support queries</label>
+            </div>
+            
+            <div class="criteria-item" data-story="6" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s6c5" onchange="updateProgress()">
+                <label for="s6c5" class="criteria-text">Different access levels for customers vs end-customers</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">7. Retrieval & Accessory Management</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a Logistics user,</strong><br>
+            I want to manage accessories for retrieved ANAPs and track missing items,<br>
+            <strong>So that</strong> I can ensure complete returns and accurate billing for missing accessories.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story7Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story7ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="7" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s7c1" onchange="updateProgress()">
+                <label for="s7c1" class="criteria-text">Checklist of expected accessories per ANAP model</label>
+            </div>
+            
+            <div class="criteria-item" data-story="7" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s7c2" onchange="updateProgress()">
+                <label for="s7c2" class="criteria-text">Ability to mark accessories as present/missing/damaged</label>
+            </div>
+            
+            <div class="criteria-item" data-story="7" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s7c3" onchange="updateProgress()">
+                <label for="s7c3" class="criteria-text">Automatic calculation of missing accessory charges</label>
+            </div>
+            
+            <div class="criteria-item" data-story="7" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s7c4" onchange="updateProgress()">
+                <label for="s7c4" class="criteria-text">Integration with billing system for accessory charges</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">8. Refurbishment Processing</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a Logistics user,</strong><br>
+            I want to process refurbishment requests for retrieved ANAPs,<br>
+            <strong>So that</strong> I can restore devices to deployable condition according to specifications.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story8Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story8ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="8" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s8c1" onchange="updateProgress()">
+                <label for="s8c1" class="criteria-text">Refurbishment workflow with status tracking</label>
+            </div>
+            
+            <div class="criteria-item" data-story="8" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s8c2" onchange="updateProgress()">
+                <label for="s8c2" class="criteria-text">Options for: refurbishment, painting, retiring, faulty classification</label>
+            </div>
+            
+            <div class="criteria-item" data-story="8" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s8c3" onchange="updateProgress()">
+                <label for="s8c3" class="criteria-text">Time tracking for refurbishment activities</label>
+            </div>
+            
+            <div class="criteria-item" data-story="8" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s8c4" onchange="updateProgress()">
+                <label for="s8c4" class="criteria-text">Quality check sign-off process</label>
+            </div>
+            
+            <div class="criteria-item" data-story="8" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s8c5" onchange="updateProgress()">
+                <label for="s8c5" class="criteria-text">Status update to ARY system upon completion</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">9. Inventory Status Updates to ARY</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a System Admin,</strong><br>
+            I want to send automated status updates to ARY system after refurbishment,<br>
+            <strong>So that</strong> inventory levels are accurate and devices can be redeployed or properly disposed.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story9Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story9ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="9" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s9c1" onchange="updateProgress()">
+                <label for="s9c1" class="criteria-text">Automated API calls to ARY system</label>
+            </div>
+            
+            <div class="criteria-item" data-story="9" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s9c2" onchange="updateProgress()">
+                <label for="s9c2" class="criteria-text">Status options: ready for inventory, retired, faulty</label>
+            </div>
+            
+            <div class="criteria-item" data-story="9" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s9c3" onchange="updateProgress()">
+                <label for="s9c3" class="criteria-text">Include refurbishment details and condition reports</label>
+            </div>
+            
+            <div class="criteria-item" data-story="9" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s9c4" onchange="updateProgress()">
+                <label for="s9c4" class="criteria-text">Error handling and retry logic for failed updates</label>
+            </div>
+            
+            <div class="criteria-item" data-story="9" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s9c5" onchange="updateProgress()">
+                <label for="s9c5" class="criteria-text">Audit trail of all status communications</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">10. Shipment Document Generation</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a Logistics user,</strong><br>
+            I want to generate shipment documents (delivery note, commercial invoice, packing list, pick up note) with office and job-type specific templates,<br>
+            <strong>So that</strong> I can provide proper documentation that meets regional requirements and client specifications.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story10Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story10ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="10" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s10c1" onchange="updateProgress()">
+                <label for="s10c1" class="criteria-text">Document templates configurable by office location</label>
+            </div>
+            
+            <div class="criteria-item" data-story="10" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s10c2" onchange="updateProgress()">
+                <label for="s10c2" class="criteria-text">Different templates for different job types (Aryaka, Retrievals, Others)</label>
+            </div>
+            
+            <div class="criteria-item" data-story="10" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s10c3" onchange="updateProgress()">
+                <label for="s10c3" class="criteria-text">Auto-population of shipment data into document templates</label>
+            </div>
+            
+            <div class="criteria-item" data-story="10" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s10c4" onchange="updateProgress()">
+                <label for="s10c4" class="criteria-text">Support for multiple document types: delivery note, commercial invoice, packing list, pick up note</label>
+            </div>
+            
+            <div class="criteria-item" data-story="10" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s10c5" onchange="updateProgress()">
+                <label for="s10c5" class="criteria-text">Ability to customize templates for specific client requirements</label>
+            </div>
+            
+            <div class="criteria-item" data-story="10" data-criteria="6">
+                <input type="checkbox" class="criteria-checkbox" id="s10c6" onchange="updateProgress()">
+                <label for="s10c6" class="criteria-text">Batch document generation for multiple shipments</label>
+            </div>
+            
+            <div class="criteria-item" data-story="10" data-criteria="7">
+                <input type="checkbox" class="criteria-checkbox" id="s10c7" onchange="updateProgress()">
+                <label for="s10c7" class="criteria-text">PDF export and printing capabilities</label>
+            </div>
+            
+            <div class="criteria-item" data-story="10" data-criteria="8">
+                <input type="checkbox" class="criteria-checkbox" id="s10c8" onchange="updateProgress()">
+                <label for="s10c8" class="criteria-text">Document version control and approval workflow</label>
+            </div>
+            
+            <div class="criteria-item" data-story="10" data-criteria="9">
+                <input type="checkbox" class="criteria-checkbox" id="s10c9" onchange="updateProgress()">
+                <label for="s10c9" class="criteria-text">Integration with job and shipment data</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">11. Batch Processing & Shipment Splitting/Merging</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a Logistics user,</strong><br>
+            I want to merge multiple items into batches or split large shipments,<br>
+            <strong>So that</strong> I can optimize shipping costs and meet delivery requirements efficiently.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story11Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story11ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="11" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s11c1" onchange="updateProgress()">
+                <label for="s11c1" class="criteria-text">Ability to select multiple items for batch processing</label>
+            </div>
+            
+            <div class="criteria-item" data-story="11" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s11c2" onchange="updateProgress()">
+                <label for="s11c2" class="criteria-text">Batch creation with combined tracking</label>
+            </div>
+            
+            <div class="criteria-item" data-story="11" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s11c3" onchange="updateProgress()">
+                <label for="s11c3" class="criteria-text">Option to split large orders into multiple shipments</label>
+            </div>
+            
+            <div class="criteria-item" data-story="11" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s11c4" onchange="updateProgress()">
+                <label for="s11c4" class="criteria-text">Maintain individual item tracking within batches</label>
+            </div>
+            
+            <div class="criteria-item" data-story="11" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s11c5" onchange="updateProgress()">
+                <label for="s11c5" class="criteria-text">Batch labeling and documentation</label>
+            </div>
+        </div>
+                <li>Option to split large orders into multiple shipments</li>
+                <li>Maintain individual item tracking within batches</li>
+                <li>Batch labeling and documentation</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">12. Billing & Invoicing Management</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As an Accounting user,</strong><br>
+            I want to generate invoices for completed jobs including all associated shipments and charges,<br>
+            <strong>So that</strong> I can accurately bill clients for services and accessories.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story12Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story12ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="12" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s12c1" onchange="updateProgress()">
+                <label for="s12c1" class="criteria-text">Job-based billing (multiple shipments per job)</label>
+            </div>
+            
+            <div class="criteria-item" data-story="12" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s12c2" onchange="updateProgress()">
+                <label for="s12c2" class="criteria-text">Automatic inclusion of shipping costs, accessories, refurbishment charges</label>
+            </div>
+            
+            <div class="criteria-item" data-story="12" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s12c3" onchange="updateProgress()">
+                <label for="s12c3" class="criteria-text">Support for merged/split shipment billing</label>
+            </div>
+            
+            <div class="criteria-item" data-story="12" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s12c4" onchange="updateProgress()">
+                <label for="s12c4" class="criteria-text">Invoice templates for different client types</label>
+            </div>
+            
+            <div class="criteria-item" data-story="12" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s12c5" onchange="updateProgress()">
+                <label for="s12c5" class="criteria-text">Payment tracking and status updates</label>
+            </div>
+            
+            <div class="criteria-item" data-story="12" data-criteria="6">
+                <input type="checkbox" class="criteria-checkbox" id="s12c6" onchange="updateProgress()">
+                <label for="s12c6" class="criteria-text">Integration with accounting software</label>
+            </div>
+            
+            <div class="criteria-item" data-story="12" data-criteria="7">
+                <input type="checkbox" class="criteria-checkbox" id="s12c7" onchange="updateProgress()">
+                <label for="s12c7" class="criteria-text">Batch invoicing capabilities</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">13. Management Reporting & Analytics</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a Management user,</strong><br>
+            I want to view comprehensive reports on logistics operations,<br>
+            <strong>So that</strong> I can make informed decisions and track performance metrics.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story13Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story13ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="13" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s13c1" onchange="updateProgress()">
+                <label for="s13c1" class="criteria-text">Dashboard with key performance indicators</label>
+            </div>
+            
+            <div class="criteria-item" data-story="13" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s13c2" onchange="updateProgress()">
+                <label for="s13c2" class="criteria-text">Shipment volume and status reports</label>
+            </div>
+            
+            <div class="criteria-item" data-story="13" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s13c3" onchange="updateProgress()">
+                <label for="s13c3" class="criteria-text">Office performance comparisons</label>
+            </div>
+            
+            <div class="criteria-item" data-story="13" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s13c4" onchange="updateProgress()">
+                <label for="s13c4" class="criteria-text">Cost analysis and profitability reports</label>
+            </div>
+            
+            <div class="criteria-item" data-story="13" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s13c5" onchange="updateProgress()">
+                <label for="s13c5" class="criteria-text">Customer satisfaction metrics</label>
+            </div>
+            
+            <div class="criteria-item" data-story="13" data-criteria="6">
+                <input type="checkbox" class="criteria-checkbox" id="s13c6" onchange="updateProgress()">
+                <label for="s13c6" class="criteria-text">Refurbishment success rates</label>
+            </div>
+            
+            <div class="criteria-item" data-story="13" data-criteria="7">
+                <input type="checkbox" class="criteria-checkbox" id="s13c7" onchange="updateProgress()">
+                <label for="s13c7" class="criteria-text">Customizable date ranges and filters</label>
+            </div>
+            
+            <div class="criteria-item" data-story="13" data-criteria="8">
+                <input type="checkbox" class="criteria-checkbox" id="s13c8" onchange="updateProgress()">
+                <label for="s13c8" class="criteria-text">Export capabilities for further analysis</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-story">
+        <div class="story-header">
+            <h3 class="story-title">14. System Administration</h3>
+        </div>
+        
+        <div class="story-description">
+            <strong>As a System Admin,</strong><br>
+            I want to manage user access, system configurations, and integrations,<br>
+            <strong>So that</strong> the system operates securely and efficiently for all user types.
+        </div>
+
+        <div class="acceptance-criteria">
+            <h4>Acceptance Criteria:</h4>
+            <div class="story-progress" id="story14Progress">0% Complete</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="story14ProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="criteria-item" data-story="14" data-criteria="1">
+                <input type="checkbox" class="criteria-checkbox" id="s14c1" onchange="updateProgress()">
+                <label for="s14c1" class="criteria-text">User management with role-based access control</label>
+            </div>
+            
+            <div class="criteria-item" data-story="14" data-criteria="2">
+                <input type="checkbox" class="criteria-checkbox" id="s14c2" onchange="updateProgress()">
+                <label for="s14c2" class="criteria-text">Office and shipping rule configuration</label>
+            </div>
+            
+            <div class="criteria-item" data-story="14" data-criteria="3">
+                <input type="checkbox" class="criteria-checkbox" id="s14c3" onchange="updateProgress()">
+                <label for="s14c3" class="criteria-text">API endpoint management and monitoring</label>
+            </div>
+            
+            <div class="criteria-item" data-story="14" data-criteria="4">
+                <input type="checkbox" class="criteria-checkbox" id="s14c4" onchange="updateProgress()">
+                <label for="s14c4" class="criteria-text">System health monitoring and alerts</label>
+            </div>
+            
+            <div class="criteria-item" data-story="14" data-criteria="5">
+                <input type="checkbox" class="criteria-checkbox" id="s14c5" onchange="updateProgress()">
+                <label for="s14c5" class="criteria-text">Backup and recovery procedures</label>
+            </div>
+            
+            <div class="criteria-item" data-story="14" data-criteria="6">
+                <input type="checkbox" class="criteria-checkbox" id="s14c6" onchange="updateProgress()">
+                <label for="s14c6" class="criteria-text">Integration status monitoring (ARY, shipping carriers)</label>
+            </div>
+            
+            <div class="criteria-item" data-story="14" data-criteria="7">
+                <input type="checkbox" class="criteria-checkbox" id="s14c7" onchange="updateProgress()">
+                <label for="s14c7" class="criteria-text">Audit logging for all system activities</label>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #e2e8f0; color: #718096;">
+        <p>DSG System User Stories - Generated on <span id="currentDate"></span></p>
+    </div>
+
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toISOString().split('T')[0];
+        
+        // Load saved data on page load
+        window.onload = function() {
+            loadSavedData();
+            updateProgress();
+        };
+
+        // Save checkbox state to localStorage
+        function saveCheckboxState(checkboxId, isChecked) {
+            localStorage.setItem(checkboxId, isChecked);
+        }
+
+        // Load checkbox state from localStorage
+        function loadCheckboxState(checkboxId) {
+            return localStorage.getItem(checkboxId) === 'true';
+        }
+
+        // Save test data to localStorage
+        function saveTestData() {
+            const testInputs = document.querySelectorAll('.test-input, .test-status-select');
+            testInputs.forEach(input => {
+                localStorage.setItem(input.id, input.value);
+            });
+        }
+
+        // Load all saved data
+        function loadSavedData() {
+            // Load checkbox states
+            const checkboxes = document.querySelectorAll('.criteria-checkbox');
+            checkboxes.forEach(checkbox => {
+                const isChecked = loadCheckboxState(checkbox.id);
+                checkbox.checked = isChecked;
+                updateCriteriaItemClass(checkbox);
+            });
+
+            // Load test data
+            const testInputs = document.querySelectorAll('.test-input, .test-status-select');
+            testInputs.forEach(input => {
+                const savedValue = localStorage.getItem(input.id);
+                if (savedValue !== null) {
+                    input.value = savedValue;
+                    if (input.classList.contains('test-status-select')) {
+                        updateTestRowStatus(input);
+                    }
+                }
+            });
+        }
+
+        // Update criteria item visual state
+        function updateCriteriaItemClass(checkbox) {
+            const criteriaItem = checkbox.closest('.criteria-item, .sub-criteria-item');
+            if (checkbox.checked) {
+                criteriaItem.classList.add('completed');
+            } else {
+                criteriaItem.classList.remove('completed');
+            }
+        }
+
+        // Update test row visual state
+        function updateTestRowStatus(selectElement) {
+            const row = selectElement.closest('.test-row');
+            row.className = 'test-row';
+            if (selectElement.value) {
+                row.classList.add(selectElement.value);
+            }
+        }
+
+        // Calculate progress for a specific story
+        function calculateStoryProgress(storyNumber) {
+            const storyCheckboxes = document.querySelectorAll(`[data-story="${storyNumber}"] .criteria-checkbox`);
+            const checkedBoxes = document.querySelectorAll(`[data-story="${storyNumber}"] .criteria-checkbox:checked`);
+            
+            if (storyCheckboxes.length === 0) return 0;
+            return Math.round((checkedBoxes.length / storyCheckboxes.length) * 100);
+        }
+
+        // Update all progress bars and percentages
+        function updateProgress() {
+            const storyNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]; // All story numbers
+            let totalCriteria = 0;
+            let totalCompleted = 0;
+
+            storyNumbers.forEach(storyNum => {
+                const progress = calculateStoryProgress(storyNum);
+                const progressElement = document.getElementById(`story${storyNum}Progress`);
+                const progressBar = document.getElementById(`story${storyNum}ProgressBar`);
+                
+                if (progressElement && progressBar) {
+                    progressElement.textContent = `${progress}% Complete`;
+                    progressBar.style.width = `${progress}%`;
+                }
+
+                // Count for overall progress
+                const storyCheckboxes = document.querySelectorAll(`[data-story="${storyNum}"] .criteria-checkbox`);
+                const checkedBoxes = document.querySelectorAll(`[data-story="${storyNum}"] .criteria-checkbox:checked`);
+                totalCriteria += storyCheckboxes.length;
+                totalCompleted += checkedBoxes.length;
+            });
+
+            // Update overall progress
+            const overallProgress = totalCriteria > 0 ? Math.round((totalCompleted / totalCriteria) * 100) : 0;
+            document.getElementById('overallProgress').textContent = `${overallProgress}% Complete`;
+            document.getElementById('overallProgressBar').style.width = `${overallProgress}%`;
+
+            // Save checkbox states
+            const checkboxes = document.querySelectorAll('.criteria-checkbox');
+            checkboxes.forEach(checkbox => {
+                saveCheckboxState(checkbox.id, checkbox.checked);
+                updateCriteriaItemClass(checkbox);
+            });
+        }
+
+        // Clear all progress and data
+        function clearAllProgress() {
+            if (confirm('Are you sure you want to clear all testing progress and data? This cannot be undone.')) {
+                // Clear localStorage
+                localStorage.clear();
+                
+                // Uncheck all checkboxes
+                const checkboxes = document.querySelectorAll('.criteria-checkbox');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                    updateCriteriaItemClass(checkbox);
+                });
+                
+                // Clear all test inputs
+                const testInputs = document.querySelectorAll('.test-input, .test-status-select');
+                testInputs.forEach(input => {
+                    input.value = '';
+                    if (input.classList.contains('test-status-select')) {
+                        updateTestRowStatus(input);
+                    }
+                });
+                
+                // Update progress
+                updateProgress();
+            }
+        }
+
+        // Add click handlers to labels for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            const labels = document.querySelectorAll('.criteria-text');
+            labels.forEach(label => {
+                label.addEventListener('click', function() {
+                    const checkbox = document.getElementById(label.getAttribute('for'));
+                    if (checkbox) {
+                        checkbox.checked = !checkbox.checked;
+                        updateProgress();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
