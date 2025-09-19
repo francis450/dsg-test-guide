@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSG System Testing Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 1in;
+            background: #f8f9fa;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border-bottom: 3px solid #2c5aa0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c5aa0;
+            font-size: 2.5em;
+            margin: 0;
+            font-weight: bold;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-top: 0.5rem;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        
+        .form-section h3 {
+            color: #2c5aa0;
+            margin-top: 0;
+            font-size: 1.4em;
+            border-bottom: 2px solid #2c5aa0;
+            padding-bottom: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        
+        .required {
+            color: #e53e3e;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .rating-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .rating-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .rating-option input[type="radio"] {
+            width: auto;
+            margin: 0;
+            transform: scale(1.2);
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.5rem;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            transform: scale(1.2);
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: #2c5aa0;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1a365d;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .navigation {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: #38a169;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #2f855a;
+            transform: translateY(-1px);
+        }
+        
+        .success-message {
+            background: #f0fff4;
+            border: 2px solid #38a169;
+            color: #2f855a;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .error-message {
+            background: #fed7d7;
+            border: 2px solid #e53e3e;
+            color: #c53030;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .submission-summary {
+            background: #edf2f7;
+            border: 2px solid #4299e1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .submission-summary h4 {
+            color: #2c5aa0;
+            margin-top: 0;
+        }
+        
+        @media print {
+            .navigation, .button-container { display: none; }
+            body { background: white; }
+            .form-container { box-shadow: none; }
+        }
+        
+        @media (max-width: 768px) {
+            body { padding: 0.5in; }
+            .rating-group { flex-direction: column; align-items: flex-start; }
+            .button-container { flex-direction: column; }
+            .navigation { position: static; margin-bottom: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="navigation">
+        <a href="index.html" class="nav-btn">← Back to Testing Tool</a>
+    </div>
+    
+    <div class="header">
+        <h1>DSG System Testing Feedback</h1>
+        <div class="subtitle">Help us improve our testing process</div>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        Feedback submitted successfully! Thank you for your input.
+    </div>
+    
+    <div class="error-message" id="errorMessage">
+        Please fill in all required fields before submitting.
+    </div>
+
+    <form id="feedbackForm" class="form-container">
+        <div class="form-section">
+            <h3>Tester Information</h3>
+            
+            <div class="form-group">
+                <label for="testerName">Name <span class="required">*</span></label>
+                <input type="text" id="testerName" name="testerName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="testerEmail">Email <span class="required">*</span></label>
+                <input type="email" id="testerEmail" name="testerEmail" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="testingDate">Testing Date <span class="required">*</span></label>
+                <input type="date" id="testingDate" name="testingDate" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="testerRole">Role</label>
+                <select id="testerRole" name="testerRole">
+                    <option value="">Select your role</option>
+                    <option value="qa-tester">QA Tester</option>
+                    <option value="developer">Developer</option>
+                    <option value="business-analyst">Business Analyst</option>
+                    <option value="project-manager">Project Manager</option>
+                    <option value="end-user">End User</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>User Stories Tested</h3>
+            
+            <div class="form-group">
+                <label>Which user stories did you test? (Check all that apply)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story1" name="storiesTested" value="1">
+                        <label for="story1">1. Case Creation & Job Management</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story2" name="storiesTested" value="2">
+                        <label for="story2">2. Job Management by Logistics Head</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story3" name="storiesTested" value="3">
+                        <label for="story3">3. Shipment Processing (Aryaka ANAPs)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story4" name="storiesTested" value="4">
+                        <label for="story4">4. Shipment Processing (Aryaka Retrievals)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story5" name="storiesTested" value="5">
+                        <label for="story5">5. Shipment Processing (Others)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story6" name="storiesTested" value="6">
+                        <label for="story6">6. Customer/End-User Tracking</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story7" name="storiesTested" value="7">
+                        <label for="story7">7. Retrieval & Accessory Management</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story8" name="storiesTested" value="8">
+                        <label for="story8">8. Refurbishment Processing</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story9" name="storiesTested" value="9">
+                        <label for="story9">9. Inventory Status Updates to ARY</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story10" name="storiesTested" value="10">
+                        <label for="story10">10. Shipment Document Generation</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story11" name="storiesTested" value="11">
+                        <label for="story11">11. Batch Processing & Shipment Splitting/Merging</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story12" name="storiesTested" value="12">
+                        <label for="story12">12. Billing & Invoicing Management</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story13" name="storiesTested" value="13">
+                        <label for="story13">13. Management Reporting & Analytics</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="story14" name="storiesTested" value="14">
+                        <label for="story14">14. System Administration</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Overall Testing Experience</h3>
+            
+            <div class="form-group">
+                <label>Overall satisfaction with the testing tool <span class="required">*</span></label>
+                <div class="rating-group">
+                    <div class="rating-option">
+                        <input type="radio" id="satisfaction1" name="overallSatisfaction" value="1" required>
+                        <label for="satisfaction1">1 - Very Poor</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="satisfaction2" name="overallSatisfaction" value="2">
+                        <label for="satisfaction2">2 - Poor</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="satisfaction3" name="overallSatisfaction" value="3">
+                        <label for="satisfaction3">3 - Average</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="satisfaction4" name="overallSatisfaction" value="4">
+                        <label for="satisfaction4">4 - Good</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="satisfaction5" name="overallSatisfaction" value="5">
+                        <label for="satisfaction5">5 - Excellent</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Ease of use of the testing interface <span class="required">*</span></label>
+                <div class="rating-group">
+                    <div class="rating-option">
+                        <input type="radio" id="easeOfUse1" name="easeOfUse" value="1" required>
+                        <label for="easeOfUse1">1 - Very Difficult</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="easeOfUse2" name="easeOfUse" value="2">
+                        <label for="easeOfUse2">2 - Difficult</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="easeOfUse3" name="easeOfUse" value="3">
+                        <label for="easeOfUse3">3 - Neutral</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="easeOfUse4" name="easeOfUse" value="4">
+                        <label for="easeOfUse4">4 - Easy</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="easeOfUse5" name="easeOfUse" value="5">
+                        <label for="easeOfUse5">5 - Very Easy</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Clarity of acceptance criteria <span class="required">*</span></label>
+                <div class="rating-group">
+                    <div class="rating-option">
+                        <input type="radio" id="clarity1" name="criteriaClarity" value="1" required>
+                        <label for="clarity1">1 - Very Unclear</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="clarity2" name="criteriaClarity" value="2">
+                        <label for="clarity2">2 - Unclear</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="clarity3" name="criteriaClarity" value="3">
+                        <label for="clarity3">3 - Neutral</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="clarity4" name="criteriaClarity" value="4">
+                        <label for="clarity4">4 - Clear</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="clarity5" name="criteriaClarity" value="5">
+                        <label for="clarity5">5 - Very Clear</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Specific Feedback</h3>
+            
+            <div class="form-group">
+                <label for="whatWorkedWell">What worked well in the testing process?</label>
+                <textarea id="whatWorkedWell" name="whatWorkedWell" placeholder="Describe what aspects of the testing tool and process were effective..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="issuesFound">Issues or bugs discovered during testing</label>
+                <textarea id="issuesFound" name="issuesFound" placeholder="List any bugs, issues, or problems you encountered..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="improvements">Suggested improvements</label>
+                <textarea id="improvements" name="improvements" placeholder="What changes would make the testing process better?"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="missingFeatures">Missing features or criteria</label>
+                <textarea id="missingFeatures" name="missingFeatures" placeholder="Are there any features or acceptance criteria that should be added?"></textarea>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Additional Comments</h3>
+            
+            <div class="form-group">
+                <label for="additionalComments">Any other feedback or comments</label>
+                <textarea id="additionalComments" name="additionalComments" placeholder="Share any other thoughts, suggestions, or observations..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Would you recommend this testing approach to other teams?</label>
+                <div class="rating-group">
+                    <div class="rating-option">
+                        <input type="radio" id="recommend1" name="wouldRecommend" value="definitely-not">
+                        <label for="recommend1">Definitely Not</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="recommend2" name="wouldRecommend" value="probably-not">
+                        <label for="recommend2">Probably Not</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="recommend3" name="wouldRecommend" value="neutral">
+                        <label for="recommend3">Neutral</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="recommend4" name="wouldRecommend" value="probably-yes">
+                        <label for="recommend4">Probably Yes</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="radio" id="recommend5" name="wouldRecommend" value="definitely-yes">
+                        <label for="recommend5">Definitely Yes</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button type="button" class="btn btn-danger" onclick="clearForm()">Clear Form</button>
+            <button type="button" class="btn btn-secondary" onclick="saveDraft()">Save Draft</button>
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </div>
+    </form>
+
+    <div class="submission-summary" id="submissionSummary" style="display: none;">
+        <h4>Feedback Submission Summary</h4>
+        <p><strong>Submitted:</strong> <span id="submissionDate"></span></p>
+        <p><strong>Tester:</strong> <span id="submittedTester"></span></p>
+        <p><strong>Stories Tested:</strong> <span id="submittedStories"></span></p>
+        <p><strong>Overall Rating:</strong> <span id="submittedRating"></span>/5</p>
+    </div>
+
+    <script>
+        // Set default testing date to today
+        document.getElementById('testingDate').value = new Date().toISOString().split('T')[0];
+        
+        // Load saved data on page load
+        window.onload = function() {
+            loadSavedData();
+        };
+
+        // Save form data to localStorage
+        function saveFormData() {
+            const formData = new FormData(document.getElementById('feedbackForm'));
+            const data = {};
+            
+            // Handle regular form fields
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    // Handle multiple values (like checkboxes)
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            localStorage.setItem('feedbackFormData', JSON.stringify(data));
+        }
+
+        // Load saved form data
+        function loadSavedData() {
+            const savedData = localStorage.getItem('feedbackFormData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                
+                // Populate form fields
+                for (let [key, value] of Object.entries(data)) {
+                    if (key === 'storiesTested' && Array.isArray(value)) {
+                        // Handle checkbox arrays
+                        value.forEach(val => {
+                            const checkbox = document.querySelector(`input[name="${key}"][value="${val}"]`);
+                            if (checkbox) checkbox.checked = true;
+                        });
+                    } else {
+                        const field = document.querySelector(`[name="${key}"]`);
+                        if (field) {
+                            if (field.type === 'radio') {
+                                const radio = document.querySelector(`input[name="${key}"][value="${value}"]`);
+                                if (radio) radio.checked = true;
+                            } else {
+                                field.value = value;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Auto-save form data as user types
+        document.getElementById('feedbackForm').addEventListener('input', saveFormData);
+        document.getElementById('feedbackForm').addEventListener('change', saveFormData);
+
+        // Save draft function
+        function saveDraft() {
+            saveFormData();
+            showMessage('Draft saved successfully!', 'success');
+        }
+
+        // Clear form function
+        function clearForm() {
+            if (confirm('Are you sure you want to clear all form data? This cannot be undone.')) {
+                document.getElementById('feedbackForm').reset();
+                localStorage.removeItem('feedbackFormData');
+                document.getElementById('testingDate').value = new Date().toISOString().split('T')[0];
+                showMessage('Form cleared successfully.', 'success');
+            }
+        }
+
+        // Show success/error messages
+        function showMessage(message, type) {
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            // Hide both messages first
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            if (type === 'success') {
+                successMsg.textContent = message;
+                successMsg.style.display = 'block';
+                setTimeout(() => successMsg.style.display = 'none', 5000);
+            } else {
+                errorMsg.textContent = message;
+                errorMsg.style.display = 'block';
+                setTimeout(() => errorMsg.style.display = 'none', 5000);
+            }
+            
+            // Scroll to top to show message
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Form submission handler
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate required fields
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value && field.type !== 'radio') {
+                    isValid = false;
+                } else if (field.type === 'radio') {
+                    const radioGroup = document.querySelectorAll(`[name="${field.name}"]`);
+                    const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+                    if (!isChecked) isValid = false;
+                }
+            });
+            
+            if (!isValid) {
+                showMessage('Please fill in all required fields before submitting.', 'error');
+                return;
+            }
+            
+            // Simulate form submission (in real implementation, this would send to server)
+            setTimeout(() => {
+                showSubmissionSummary();
+                showMessage('Feedback submitted successfully! Thank you for your input.', 'success');
+                
+                // Clear saved draft after successful submission
+                localStorage.removeItem('feedbackFormData');
+                
+                // Optionally reset form after submission
+                // document.getElementById('feedbackForm').reset();
+            }, 1000);
+        });
+
+        // Show submission summary
+        function showSubmissionSummary() {
+            const formData = new FormData(document.getElementById('feedbackForm'));
+            const data = Object.fromEntries(formData.entries());
+            
+            // Get selected stories
+            const selectedStories = Array.from(document.querySelectorAll('input[name="storiesTested"]:checked'))
+                .map(cb => cb.nextElementSibling.textContent)
+                .join(', ');
+            
+            document.getElementById('submissionDate').textContent = new Date().toLocaleString();
+            document.getElementById('submittedTester').textContent = data.testerName;
+            document.getElementById('submittedStories').textContent = selectedStories || 'None selected';
+            document.getElementById('submittedRating').textContent = data.overallSatisfaction;
+            
+            document.getElementById('submissionSummary').style.display = 'block';
+            document.getElementById('submissionSummary').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Export feedback data (for development/testing purposes)
+        function exportFeedbackData() {
+            const formData = new FormData(document.getElementById('feedbackForm'));
+            const data = Object.fromEntries(formData.entries());
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `feedback_${data.testerName}_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
